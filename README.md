@@ -1,12 +1,16 @@
 project 1 is stone paper scissors game 
+
 import random
 
 user_wins = 0
+
 computer_wins = 0
 
 for i in range(3):
     user = input("Choose stone, paper or scissors: ")
+    
     computer = random.choice(["stone", "paper", "scissors"])
+    
     print("Computer chose:", computer)
 
     if user == computer:
