@@ -1,0 +1,32 @@
+import pandas as pd
+from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report
+from sklearn.metrics import ConfusionMatrixDisplay
+import matplotlib.pyplot as plt
+data = load_wine()
+df = pd.DataFrame(data.data, columns=data.feature_names)
+df['Target'] = data.target
+print(df.head())
+X = df.drop('Target', axis=1)
+y = df['Target']
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print(classification_report(y_test, y_pred))
+ConfusionMatrixDisplay.from_estimator(model, X_test, y_test)
+plt.title("Confusion Matrix")
+plt.show()
+importance = model.feature_importances_
+plt.figure(figsize=(10,5))
+plt.bar(X.columns, importance)
+plt.xticks(rotation=90)
+plt.xlabel("Features")
+plt.ylabel("Importance")
+plt.title("Feature Importance using Random Forest")
+plt.tight_layout()
+plt.show()

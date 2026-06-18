@@ -1,0 +1,72 @@
+
+employees = []
+
+while True:
+    print("\n EMPLOYEE MANAGEMENT SYSTEM ")
+    print("1. Add Employee")
+    print("2. Display Employees")
+    print("3. Search Employee")
+    print("4. Calculate Salary")
+    print("5. Exit")
+
+    choice = input("Enter Choice: ")
+
+    if choice == "1":
+        emp_id = int(input("Enter Employee ID: "))
+        name = input("Enter Employee Name: ")
+        department = input("Enter Department: ")
+        basic_salary = float(input("Enter Basic Salary: "))
+
+        employee = {
+            "ID": emp_id,
+            "Name": name,
+            "Department": department,
+            "Salary": basic_salary
+        }
+
+        employees.append(employee)
+
+        print("Employee Added Successfully")
+
+    elif choice == "2":
+        print("\n EMPLOYEE RECORDS \n")
+
+        for emp in employees:
+            print(emp)
+
+    elif choice == "3":
+        search_id = int(input("Enter Employee ID to Search: "))
+
+        found = False
+
+        for emp in employees:
+            if emp["ID"] == search_id:
+                print("\nEmployee Found")
+                print(emp)
+                found = True
+
+        if found == False:
+            print("Employee Not Found")
+
+    elif choice == "4":
+        salary_id = int(input("Enter Employee ID: "))
+
+        for emp in employees:
+            if emp["ID"] == salary_id:
+
+                hra = emp["Salary"] * 0.150
+                bonus = emp["Salary"] * 0.190
+                total_salary = emp["Salary"] + hra + bonus
+
+                print("\n SALARY DETAILS ")
+                print("Basic Salary:", emp["Salary"])
+                print("HRA:", hra)
+                print("Bonus:", bonus)
+                print("Total Salary:", total_salary)
+
+    elif choice == "5":
+        print("Program Closed")
+        break
+
+    else:
+        print("Invalid Choice!!!")

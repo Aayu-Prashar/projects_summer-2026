@@ -1,0 +1,105 @@
+
+students = []
+
+while True:
+    print("\n STUDENT MANAGEMENT SYSTEM ")
+    print("1. Add Student")
+    print("2. Display Students")
+    print("3. Search Student")
+    print("4. Update Student")
+    print("5. Delete Student")
+    print("6. Exit")
+
+    choice = input("Enter Your Choice: ")
+
+    if choice == "1":
+        roll = int(input("Enter Roll Number: "))
+        name = input("Enter Student Name: ")
+        course = input("Enter Course Name: ")
+        city = input("Enter City: ")
+        marks = float(input("Enter Marks: "))
+
+        student = {
+            "Roll": roll,
+            "Name": name,
+            "Course": course,
+            "City": city,
+            "Marks": marks
+        }
+
+        students.append(student)
+
+        print("\nStudent Added Successfully")
+
+    elif choice == "2":
+        print("\n===== STUDENT RECORDS =====\n")
+
+        if len(students) == 0:
+            print("No Records Found")
+
+        else:
+            for s in students:
+                print(s)
+
+    elif choice == "3":
+        search_roll = int(input("Enter Roll Number To Search: "))
+
+        found = False
+
+        for s in students:
+            if s["Roll"] == search_roll:
+                print("\n===== STUDENT FOUND =====")
+                print("Roll Number :", s["Roll"])
+                print("Name :", s["Name"])
+                print("Course :", s["Course"])
+                print("City :", s["City"])
+                print("Marks :", s["Marks"])
+
+                found = True
+
+        if found == False:
+            print("Student Not Found")
+
+    elif choice == "4":
+        update_roll = int(input("Enter Roll Number To Update: "))
+
+        found = False
+
+        for s in students:
+            if s["Roll"] == update_roll:
+                print("\nEnter New Details")
+
+                s["Name"] = input("Enter New Name: ")
+                s["Course"] = input("Enter New Course: ")
+                s["City"] = input("Enter New City: ")
+                s["Marks"] = float(input("Enter New Marks: "))
+
+                print("Record Updated Successfully")
+
+                found = True
+
+        if found == False:
+            print("Student Not Found")
+
+    elif choice == "5":
+        delete_roll = int(input("Enter Roll Number To Delete: "))
+
+        found = False
+
+        for s in students:
+            if s["Roll"] == delete_roll:
+                students.remove(s)
+
+                print("Record Deleted Successfully")
+
+                found = True
+
+        if found == False:
+            print("Student Not Found")
+
+    elif choice == "6":
+        print("\nProgram Closed")
+        break
+
+    else:
+        print("Invalid Choice")
